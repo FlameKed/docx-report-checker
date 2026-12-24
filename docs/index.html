@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report checker: citations and changed numbers in Word files</title>
+<meta name="description" content="Compares the citations in a Word report with its reference list, and shows which numbers, citations and quotations changed between two versions. Runs in your browser; your file is not uploaded.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M3 9l3 3 7-9' stroke='%23c01b2e' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Report checker</h1>
+  <p>Check two things in your Word file before you hand it in: do the citations match the reference list, and did an edit change a number, a citation or a quotation?</p>
+  <p><strong>Your file stays on your device.</strong> Your browser opens and checks it, and nothing in this page's code sends it anywhere. GitHub hosts the page and logs visitors' IP addresses for security.</p>
+</header>
+<main>
+  <noscript><p class="warning">This tool needs JavaScript.</p></noscript>
+
+  <section class="tool" aria-labelledby="references-title">
+    <h2 id="references-title">Citations and references</h2>
+    <p>Lists citations that are missing from the reference list and sources that are never cited. For author-year styles such as APA, in English or Turkish.</p>
+    <form id="references-form">
+      <label>Word file <input type="file" id="references-file" accept=".docx"></label>
+      <button>Check</button>
+    </form>
+    <div id="references-result" aria-live="polite"></div>
+  </section>
+
+  <section class="tool" aria-labelledby="versions-title">
+    <h2 id="versions-title">Changes between two versions</h2>
+    <p>If a friend, a translator or an AI tool edited your text, choose the old and the new file. Reworded sentences are fine; you see the numbers, citations and quotations that changed.</p>
+    <form id="versions-form">
+      <label>Old version <input type="file" id="old-file" accept=".docx"></label>
+      <label>New version <input type="file" id="new-file" accept=".docx"></label>
+      <button>Compare</button>
+    </form>
+    <div id="versions-result" aria-live="polite"></div>
+  </section>
+</main>
+<footer>
+  <h2>What it cannot do</h2>
+  <ul>
+    <li>It does not check whether a source exists or whether it is cited in the right place.</li>
+    <li>It does not read numbered citations such as [1], or text inside images.</li>
+    <li>It cannot tell apart two sources with the same surname and year.</li>
+    <li>It does not compare numbers written as words (“twenty”).</li>
+  </ul>
+</footer>
+</body>
+</html>
